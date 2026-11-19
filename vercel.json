@@ -193,6 +193,16 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/constellation",
+      "destination": "https://calidescope-constellation.vercel.app/constellation"
+    },
+    {
+      "source": "/constellation/:path*",
+      "destination": "https://calidescope-constellation.vercel.app/constellation/:path*"
+    }
+  ],
   "headers": [
     {
       "source": "/assets/fonts/(.*)",
