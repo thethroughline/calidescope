@@ -201,10 +201,6 @@
     {
       "source": "/constellation/:path*",
       "destination": "https://calidescope-constellation.vercel.app/constellation/:path*"
-    },
-    {
-      "source": "/api/constellation/:path*",
-      "destination": "/api/constellation?path=:path*"
     }
   ],
   "headers": [
@@ -214,15 +210,6 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/coach(.*)",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
         }
       ]
     },

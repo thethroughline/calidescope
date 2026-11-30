@@ -140,27 +140,9 @@ Change the source or `next/app.js`, run `python3 next/build.py`. **Never hand-ed
 `noindex` on the page and `X-Robots-Tag` on the route. When it graduates, it replaces `index.html`
 and the redirects follow; until then the two sites share the endpoint and the fonts, nothing else.
 
-## Constellation (prototype) · /coach
+## Constellation · /constellation
 
-`coach/` is the Constellation prototype, exported from Claude Design ("Constellation Prototype")
-and served as static files: the page, the design runtime, its data and engine, React 18.3.1, the
-Newsreader and IBM Plex Sans fonts and the Phosphor icons, so it loads nothing from a CDN. It is
-`noindex, nofollow` (meta tag and an `X-Robots-Tag` header on `/coach(.*)` in `vercel.json`) and is
-in neither the sitemap nor the navigation. The data is sample data: members and companies are fictional.
-
-It lives at `/coach` because `/constellation` is the Game's: Constellation · The Game, a separate
-Vercel project, answers at `/constellation`, and Vercel serves a file before it applies a rewrite,
-so nothing in this repo may sit at that path.
-
-It runs on the Constellation corpus (`coach/data/`), has a Library at `/coach/library`
-and a back end at `/api/constellation` (`api/constellation.js`, one function, rewritten in
-`vercel.json`; the Game's own API is `/constellation/api`, so the two do not meet). How the pieces
-fit, the routes, the tests and how to refresh the corpus: `coach/README.md`.
-
-To refresh it from a new export, save the bundled export HTML and run
-
-    npm pack @phosphor-icons/web@2.1.1 && mkdir -p /tmp/ph && tar -xzf phosphor-icons-web-2.1.1.tgz -C /tmp/ph
-    python3 -I coach/tools/unbundle.py <export.html> /tmp/ph/package
-
-`unbundle.py` re-applies the corpus connection (`coach/tools/patches.py`) to every export.
-`coach/tools/`, `coach/tests/` and `coach/README.md` are in `.vercelignore`.
+`/constellation` and everything under it is Constellation · The Game, a separate Vercel project
+(`thethroughline/calidescope-constellation`), reached through the two rewrites in `vercel.json`.
+Vercel serves a file before it applies a rewrite, so nothing in this repo may sit at that path.
+The earlier coaching demo and its corpus Library are kept on the `constellation` branch and are not deployed.
