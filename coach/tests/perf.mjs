@@ -14,7 +14,7 @@
 //   explore      the coach’s Library tab (Explore), opened the first time                           under 1.0 s
 // Each line prints both tries beside the better one, so a budget met only once shows. The first Review (step 10) and
 // every other page's first visit are printed as well, without a budget.
-//   node constellation/tests/perf.mjs
+//   node coach/tests/perf.mjs
 import { spawn, execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -54,7 +54,7 @@ const median = (a) => a.slice().sort((x, y) => x - y)[a.length >> 1];
 async function app() {
   const { ctx, page, errs } = await slowPage();
   const t0 = Date.now();
-  await page.goto(BASE + '/constellation');
+  await page.goto(BASE + '/coach');
   await page.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 60000, polling: 16 });
   const ready = Date.now() - t0;
   await page.waitForTimeout(1000);
@@ -107,7 +107,7 @@ async function app() {
 async function library() {
   const { ctx, page, errs } = await slowPage();
   const t0 = Date.now();
-  await page.goto(BASE + '/constellation/library?as=coach&m=sarah#/');
+  await page.goto(BASE + '/coach/library?as=coach&m=sarah#/');
   await page.waitForFunction(() => document.querySelector('main#main h1'), null, { timeout: 60000, polling: 16 });
   const ready = Date.now() - t0;
   await page.waitForTimeout(1500);

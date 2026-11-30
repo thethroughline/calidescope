@@ -98,9 +98,9 @@
   // ledger is applied when it lands (the corpus does not need it)
   var SLOW = {}, stateP = APP ? null : getJSON('/api/constellation/state?ns=' + enc(NS)).catch(function () { return null; });
   Promise.all([
-    APP ? null : getCorpus('/constellation/data/corpus.json'), APP ? null : getJSON('/constellation/data/demo.json'),
+    APP ? null : getCorpus('/coach/data/corpus.json'), APP ? null : getJSON('/coach/data/demo.json'),
     APP ? { store: APP.store, ledger: APP.ledger, user: {} } : Promise.race([stateP, new Promise(function (ok) { setTimeout(function () { ok(SLOW); }, 1500); })]),
-    APP ? null : getJSON('/constellation/data/derived.json').catch(function () { return null; })
+    APP ? null : getJSON('/coach/data/derived.json').catch(function () { return null; })
   ]).then(function (r) {
     if (APP) { lib = APP.lib; M = CLC.matcher(APP.corpus); }
     else { lib = CLC.merge(r[0].json, r[1]); CLC.useDerived(lib, r[3], r[0].hash); M = CLC.matcher(r[0].json); }

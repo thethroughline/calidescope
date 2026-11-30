@@ -4,9 +4,11 @@ Three things live here, on one deployment:
 
 | URL | What it is |
 |---|---|
-| `/constellation` | The prototype: the member app and the coach console, with the demo clock along the top |
-| `/constellation/library` | The Library: every story and every life in the corpus, to read and to wander |
+| `/coach` | The prototype: the member app and the coach console, with the demo clock along the top |
+| `/coach/library` | The Library: every story and every life in the corpus, to read and to wander |
 | `/api/constellation` | The back end: members, coaches, the corpus, the matcher, and the record of source checks |
+
+The prototype lives at `/coach` because `/constellation` is the Game's (Constellation · The Game, a separate project). Vercel serves a file before it reads a rewrite, so nothing in this repo may sit at `/constellation`. The back end keeps `/api/constellation`, clear of the Game's `/constellation/api`.
 
 All three are `noindex`. The data is sample data: members and companies are fictional, heroes are real people.
 
@@ -31,7 +33,7 @@ The demo clock steps through days 6 to 21: the bracket, final four and fit check
 ## How the corpus reaches it
 
 ```
-constellation-corpus (data/)                    calidescope (constellation/)
+constellation-corpus (data/)                    calidescope (coach/)
   scripts/export_app.py  ───────────────▶  data/corpus.json      437 lives, 525 stories, 22 situations,
                                                                  66 moves, 66 lines, calibration, outcomes
   js/constellation-proto-data.js ─ tools/build_demo.mjs ─▶ data/demo.json
@@ -88,7 +90,7 @@ The matcher in `lib/core.js` is a line-for-line port of the corpus repo's `scrip
 
 **Writes are open.** Anyone with the URL can mark a story checked. That suits a demo. Put sign-in in front before working coaches rely on it.
 
-## The Library · `/constellation/library`
+## The Library · `/coach/library`
 
 - **The constellation.** Each star is a life, placed by field and by the year of its defining moment; larger stars hold more stories. Pick one of the 22 situations and its lives light up and join in time order. Hover a star and threads run to its closest kin, across fields and centuries; a thread that would leave the top of the map bows downward. Tap a star once on a phone, or reach it by keyboard (the map is one tab stop: left and right move through a field in time, up and down change field, Enter opens), and the twelve nearest lives are listed under the map, each with its year and the situation they share. On a phone the map opens on the last century, its field names held still at the left edge as it scrolls, and a tap on a field's band names the lives of that field in view.
 - **Pages.** A life (stories, defining moments, works, kindred across time); a story (source, caution, status; others who lived this week, each with the reason that sets it apart; every story of the week plotted by year and field; the other way, a life that met the same week by the opposite means); a situation (a path in five stories, from the plainest case to the furthest, and every story of the week); an era, a field, a stance, people, search.
@@ -130,7 +132,7 @@ The matcher in `lib/core.js` is a line-for-line port of the corpus repo's `scrip
 ## Tests
 
 ```
-node --test constellation/tests/*.test.mjs     40 tests: matcher parity, the merge, every API route, the Redis protocol,
+node --test coach/tests/*.test.mjs             41 tests: matcher parity, the merge, every API route, the Redis protocol,
                                                likeness, coach questions read as situations, the question engine, the networks,
                                                the house voice, and round two (reasons that differ, the path in five, the other
                                                way, no working note reaches a member, the slot a check fills, links to the three), and round three
@@ -159,8 +161,10 @@ node --test constellation/tests/*.test.mjs     40 tests: matcher parity, the mer
                                                sentence, the room an announcement is placed in, a department or the question's own
                                                member no one-to-one, the member the question is about, turning down as a choice or
                                                a setback, "can tell" that sees or judges, the hero's whole name where a life holds
-                                               the short one, the source line past abbreviations and working notes)
-node constellation/tests/voice.mjs             181 screens in the house voice: every persona, both roles and the Library in three
+                                               the short one, the source line past abbreviations and working notes), and
+                                               the move to /coach (no file at /constellation, the Game's; every path the page,
+                                               the Library and the tools name under /coach/; noindex on /coach)
+node coach/tests/voice.mjs                     181 screens in the house voice: every persona, both roles and the Library in three
                                                modes, a situation opened in the ladder and E1's folded families, with the corpus's
                                                own words set aside (a family's quoted clauses among them); it names the screen,
                                                the rule and the words. Retired lines fail it: "Developed with Jennifer" for another
@@ -168,7 +172,7 @@ node constellation/tests/voice.mjs             181 screens in the house voice: e
                                                to, "Open A1" and "The rest of E" where a member reads, "proposed by the rule", "added by
                                                Sarah" in another member's console, "verified" in a coach's, and a way of leading
                                                said as fact ("Leads by staying close, as Obama does")
-node constellation/tests/e2e.mjs               209 checks in a browser: prototype, Library, both roles, phone and desktop,
+node coach/tests/e2e.mjs                       209 checks in a browser: prototype, Library, both roles, phone and desktop,
                                                light and dark, every persona at every step of the clock, in-app reading
                                                both ways, Ask, the shelf, the networks, While you wait, the 18:00 manifest
                                                and Undo, one answer per member and week, one coach's world, the first week,
@@ -183,27 +187,27 @@ node constellation/tests/e2e.mjs               209 checks in a browser: prototyp
                                                another story, nor the week's step left on Ali's card, step 9's room on the clock and This
                                                week, the Ask naming Ali's waiting draft, one week per story page, a member's week led by
                                                the stories closest to their three; no console errors and no request the server refuses
-node constellation/tests/perf.mjs              the speed gate, at 4x CPU and 390×844, each the better of two tries with both
+node coach/tests/perf.mjs                      the speed gate, at 4x CPU and 390×844, each the better of two tries with both
                                                printed: the app ready under 2.0 s, the first step pressed painted under 500 ms, the
                                                first story opened from This week after six seconds idle under 500 ms and its longest
                                                task under 200 ms, a warm change of tab under 200 ms (median), #/gaps under 400 ms
                                                and then 150 ms, E1 the first time under 400 ms, every Library page on its second
                                                visit under 300 ms, the Library in the app opened at E1 the first time under 1.0 s
                                                and again under 300 ms, and the coach's Library tab the first time under 1.0 s
-node constellation/tests/walk.mjs              the walk gate: seed 7, 150 clicks in each of five ways in (the member's phone, the
+node coach/tests/walk.mjs                      the walk gate: seed 7, 150 clicks in each of five ways in (the member's phone, the
                                                coach's console, the Library as reader, member and coach), each on something a
                                                person could press (never inside a closed <details>, never a .sr link). It fails on
                                                any console error, uncaught error, failed or refused request; a load cut short once
                                                its page has moved on is printed as information, and a write cut short is a fault.
                                                A fault names the mode, the click, what was pressed and the address
-node constellation/tools/dev-server.mjs        the site and the API locally, routed as Vercel routes them
+node coach/tools/dev-server.mjs                the site and the API locally, routed as Vercel routes them
 ```
 
 ## Refreshing
 
-- **New corpus.** In the corpus repo, run `python3 scripts/export_app.py <calidescope>/constellation/data/corpus.json --parity <calidescope>/constellation/tests/fixtures/parity.json`. Then run `node constellation/tools/build_demo.mjs`, which writes `data/demo.json` and `data/derived.json`, then the tests and both gates.
-- **A changed likeness rule.** Run `node constellation/tools/build_demo.mjs` again whenever `likeThis`, the text index, `words`, the stop words, the field of a life or the samples change. Until then the page builds the tables itself, and the core test fails with that command.
-- **New prototype export.** Run `python3 -I constellation/tools/unbundle.py <export.html> <phosphor-package-dir>`, which re-applies the patches. Then run `node constellation/tools/build_demo.mjs` and the tests.
+- **New corpus.** In the corpus repo, run `python3 scripts/export_app.py <calidescope>/coach/data/corpus.json --parity <calidescope>/coach/tests/fixtures/parity.json`. Then run `node coach/tools/build_demo.mjs`, which writes `data/demo.json` and `data/derived.json`, then the tests and both gates.
+- **A changed likeness rule.** Run `node coach/tools/build_demo.mjs` again whenever `likeThis`, the text index, `words`, the stop words, the field of a life or the samples change. Until then the page builds the tables itself, and the core test fails with that command.
+- **New prototype export.** Run `python3 -I coach/tools/unbundle.py <export.html> <phosphor-package-dir>`, which re-applies the patches. Then run `node coach/tools/build_demo.mjs` and the tests.
 
 ## Still open
 

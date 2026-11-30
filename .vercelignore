@@ -9,6 +9,6 @@ next/ux.css
 next/deck
 next/record
 next/ux-dev.css
-constellation/tools
-constellation/tests
-constellation/README.md
+coach/tools
+coach/tests
+coach/README.md

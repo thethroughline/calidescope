@@ -2,7 +2,7 @@
 // static files from the repo root (a directory answers with its index.html, no trailing slash)
 // and /api/constellation/<path> handed to api/constellation.js with ?path=<path>.
 //
-//   node constellation/tools/dev-server.mjs [port]        default 8787
+//   node coach/tools/dev-server.mjs [port]        default 8787
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

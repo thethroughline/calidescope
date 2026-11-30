@@ -1,6 +1,6 @@
 // End to end: the prototype and the Library in a real browser, served the way Vercel serves them.
 //
-//   node constellation/tests/e2e.mjs            (needs Playwright; uses a global install when there is one)
+//   node coach/tests/e2e.mjs            (needs Playwright; uses a global install when there is one)
 //
 // Starts tools/dev-server.mjs on a free port, then checks, failing on the first wrong answer and on
 // any console error or failed request:
@@ -60,7 +60,7 @@ try {
   console.log('prototype');
   const p = await browser.newPage({ viewport: { width: 1920, height: 1000 } });  // the full demo bar, with its eleven pills
   watch(p, 'prototype');
-  await p.goto(BASE + '/constellation');
+  await p.goto(BASE + '/coach');
   await p.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
   const boot = await p.evaluate(() => ({ source: CLB.source, errors: CLB.errors, stories: CPD.stories.length, sits: CPD.sits.length, heroes: CPD.heroes.length }));
   check(boot.source === 'api', 'members and coaches come from the back end');
@@ -325,7 +325,7 @@ try {
   console.log('the demo on a phone');
   const ph = await browser.newPage({ viewport: { width: 375, height: 812 }, hasTouch: true, isMobile: true });
   watch(ph, 'phone');
-  await ph.goto(BASE + '/constellation');
+  await ph.goto(BASE + '/coach');
   await ph.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
   check(await ph.evaluate(() => document.querySelector('[data-screen-label="Demo bar"]').scrollWidth <= innerWidth), 'the demo bar fits a phone');
   check(await ph.evaluate(() => { const f = document.querySelector('[data-screen-label="M0 Welcome"]'); return !!f && Math.round(f.getBoundingClientRect().width) === innerWidth; }), 'the member app fills the phone, with no device drawn around it');
@@ -343,7 +343,7 @@ try {
   // returns to the week where she left it
   const mw = await browser.newPage({ viewport: { width: 390, height: 640 }, hasTouch: true, isMobile: true });
   watch(mw, 'while you wait');
-  await mw.goto(BASE + '/constellation'); await mw.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
+  await mw.goto(BASE + '/coach'); await mw.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
   await mw.evaluate(() => CPE.vals(CLB.c).personas.find((x) => /^Maya/.test(x.label)).go()); await mw.waitForTimeout(300);
   const WBOX = `(() => { let b = document.querySelector('[data-screen-label="M6 This week"]'); while (b && !/(auto|scroll)/.test(getComputedStyle(b).overflowY)) b = b.parentElement; return b; })()`;
   // a story read leaves While you wait, as it leaves Next (FF-15): Michelle Obama at step 6, then King, then Robinson
@@ -369,7 +369,7 @@ try {
   // with no story and nobody tied to them is close to no one; the fit check's line comes from the stories each hero has
   const fw = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   watch(fw, 'first week');
-  await fw.goto(BASE + '/constellation'); await fw.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
+  await fw.goto(BASE + '/coach'); await fw.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
   await fw.evaluate(() => CPE.vals(CLB.c).personas.find((x) => /^Maya/.test(x.label)).go()); await fw.waitForTimeout(300);
   const appT = () => fw.locator('[data-screen-label="Member app"]').innerText();
   await fw.evaluate(() => CLB.c.setState({ m: 'M2' })); await fw.waitForTimeout(250);
@@ -404,7 +404,7 @@ try {
   const pb = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   watch(pb, 'publish');
   await pb.route('**/api/constellation/state/ledger', (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }));
-  await pb.goto(BASE + '/constellation'); await pb.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
+  await pb.goto(BASE + '/coach'); await pb.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
   await pb.evaluate(() => CPE.vals(CLB.c).personas.find((x) => /^Sarah/.test(x.label)).go()); await pb.waitForTimeout(300);
   await pb.evaluate(() => CPE.vals(CLB.c).steps[4].go()); await pb.waitForTimeout(500);
   check(await pb.locator('[data-bridge="mv-gap"]').count() === 0, 'Sarah’s first week has a checked story: no block above Publish');
@@ -432,7 +432,7 @@ try {
   // the year is unsettled; Recall draft explained on the first draft and folded on the next; the ask said after the tap
   const hs = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   watch(hs, 'her story');
-  await hs.goto(BASE + '/constellation'); await hs.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
+  await hs.goto(BASE + '/coach'); await hs.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
   await hs.evaluate(() => CPE.vals(CLB.c).personas.find((x) => /^Maya/.test(x.label)).go()); await hs.waitForTimeout(300);
   await hs.evaluate(() => CPE.vals(CLB.c).steps[5].go()); await hs.waitForTimeout(400);
   await hs.evaluate(() => CLB.c.setState({ overlay: 'story', sid: 'st-kjohnson-1958-langley', sctx: {}, sstack: [] })); await hs.waitForTimeout(500);
@@ -479,7 +479,7 @@ try {
   // alike; every title on Review is one story's; and the plan's checks send nothing
   const q4 = await browser.newPage({ viewport: { width: 1920, height: 1000 } });
   watch(q4, 'one answer');
-  await q4.goto(BASE + '/constellation'); await q4.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
+  await q4.goto(BASE + '/coach'); await q4.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
   const one = [];
   for (const persona of ['Sarah', 'Maya', 'Michael']) {
     await q4.locator('button', { hasText: persona + ',' }).first().click(); await q4.waitForTimeout(300);
@@ -527,7 +527,7 @@ try {
   for (const [w, h] of [[1440, 900], [1024, 768]]) {
     const mf = await browser.newPage({ viewport: { width: w, height: h } });
     watch(mf, 'manifest ' + w);
-    await mf.goto(BASE + '/constellation'); await mf.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
+    await mf.goto(BASE + '/coach'); await mf.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
     await mf.evaluate(() => document.querySelector('button[title^="10 ·"]').click()); await mf.waitForTimeout(600);
     const lay = await mf.evaluate(() => {
       const q = document.querySelector('[data-screen-label="C3 Review queue"]'), man = q.querySelector('[data-bridge="review-manifest"]');
@@ -594,7 +594,7 @@ try {
   // Messages lists the console coach's own members, the rest read only; the question is prefilled for the week's room
   const cw = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   watch(cw, 'one coach');
-  await cw.goto(BASE + '/constellation'); await cw.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
+  await cw.goto(BASE + '/coach'); await cw.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
   const world = [];
   for (const persona of ['Sarah', 'Maya', 'Michael']) {
     await cw.locator('button', { hasText: persona + ',' }).first().click(); await cw.waitForTimeout(300);
@@ -638,7 +638,7 @@ try {
   watch(r6, 'round six');
   let r6posts = 0;
   await r6.route('**/api/constellation/state/ledger', (rt) => { if (rt.request().method() !== 'POST') return rt.continue(); r6posts++; return rt.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); });
-  await r6.goto(BASE + '/constellation'); await r6.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
+  await r6.goto(BASE + '/coach'); await r6.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
   await r6.evaluate(() => document.querySelector('button[title^="10 ·"]').click()); await r6.waitForTimeout(400);
   const acts = await r6.evaluate(async () => {
     const tick = (ms) => new Promise((ok) => setTimeout(ok, ms || 60)), S = (p) => CLB.c.setState(p), V = () => CPE.vals(CLB.c);
@@ -745,7 +745,7 @@ try {
   watch(xc, 'library check');
   let xPosted = 0;
   await xc.route('**/api/constellation/state/ledger', async (rt) => { if (rt.request().method() !== 'POST') return rt.continue(); xPosted++; await new Promise((ok) => setTimeout(ok, 1500)); try { await rt.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }); } catch (e) {} });
-  await xc.goto(BASE + '/constellation'); await xc.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
+  await xc.goto(BASE + '/coach'); await xc.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
   await xc.evaluate(() => { localStorage.removeItem('cl-ledger'); document.querySelector('button[title^="10 ·"]').click(); }); await xc.waitForTimeout(400);
   await xc.evaluate(() => CLB.c.setState({ role: 'coach', c: 'CX', cm: 'david', cxRoute: '#/story/s-C1-billie-jean-king' }));
   let xf; for (let i = 0; i < 400; i++) { xf = xc.frames().find((x) => /library/.test(x.url())); if (xf && await xf.evaluate(() => !!document.querySelector('[data-act="verify"]')).catch(() => false)) break; await xc.waitForTimeout(25); }
@@ -758,7 +758,7 @@ try {
   // FE-02: a member reads a translation only where the note names a published one, and never a working note
   const tr = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   watch(tr, 'translation');
-  const trOf = async (id) => { await tr.goto(`${BASE}/constellation/library?as=member&m=maya#/story/${id}`); await tr.waitForSelector('main h1'); return (await tr.locator('main').innerText()).split('\n').filter((l) => /^Translation:/.test(l)); };
+  const trOf = async (id) => { await tr.goto(`${BASE}/coach/library?as=member&m=maya#/story/${id}`); await tr.waitForSelector('main h1'); return (await tr.locator('main').innerText()).split('\n').filter((l) => /^Translation:/.test(l)); };
   const trM = await trOf('s-B2-henri-matisse'), trC = await trOf('s-A1-catherine-the-great');
   check(trM.join() === 'Translation: Jack Flam, Matisse on Art (revised edition, 1995)' && !trC.length, `a member reads a published translation, and no working note (${trM.join()})`);
   await tr.close();
@@ -766,7 +766,7 @@ try {
   const mk = await browser.newPage({ viewport: { width: 1920, height: 1100 } });
   watch(mk, 'michael');
   await mk.route('**/api/constellation/state/ledger', (rt) => rt.request().method() === 'POST' ? rt.fulfill({ status: 200, contentType: 'application/json', body: '{"ok":true}' }) : rt.continue());
-  await mk.goto(BASE + '/constellation'); await mk.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
+  await mk.goto(BASE + '/coach'); await mk.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
   await mk.locator('button', { hasText: 'Michael,' }).first().click(); await mk.waitForTimeout(400);
   await mk.click('button[title^="5 ·"]'); await mk.waitForTimeout(800);
   const mgap = mk.locator('[data-bridge="mv-gap"]'), mFirst = (await mgap.innerText()).split('\n').filter(Boolean)[2];
@@ -802,7 +802,7 @@ try {
   // Others who lived this week and All of this week alike (Billie Jean King at Houston carries E2 first, Maya's E1 second)
   const ow = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   watch(ow, 'one week');
-  await ow.goto(BASE + '/constellation'); await ow.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
+  await ow.goto(BASE + '/coach'); await ow.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
   await ow.evaluate(() => CPE.vals(CLB.c).personas.find((x) => /^Maya/.test(x.label)).go()); await ow.waitForTimeout(300);
   await ow.evaluate(() => CPE.vals(CLB.c).steps[5].go()); await ow.waitForTimeout(400);
   await ow.evaluate(() => CLB.c.setState({ notif: null, overlay: 'story', sid: 'st-bjk-1973-riggs', sctx: {}, sstack: [] })); await ow.waitForTimeout(500);
@@ -822,7 +822,7 @@ try {
   {
     const ip = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     watch(ip, 'idle build');
-    await ip.goto(BASE + '/constellation');
+    await ip.goto(BASE + '/coach');
     await ip.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
     await ip.evaluate(() => document.querySelector('button[title^="6 ·"]').click()); await ip.waitForTimeout(300);   // the pills sit in the Demo sheet on a phone
     await ip.evaluate(() => CLB.c.setState({ role: 'member', m: 'app', tab: 'week', overlay: null }));
@@ -846,7 +846,7 @@ try {
   {
     const op = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     watch(op, 'one library');
-    await op.goto(BASE + '/constellation');
+    await op.goto(BASE + '/coach');
     await op.waitForFunction(() => window.CLB && CLB.ready && CLB.c, null, { timeout: 20000 });
     let corpusAsks = 0; op.on('request', (r) => { if (/\/data\/(corpus|demo)\.json/.test(r.url())) corpusAsks++; });
     await op.evaluate(() => CLB.c.setState({ role: 'member', m: 'app', tab: 'week', overlay: null })); await op.waitForTimeout(200);
@@ -899,7 +899,7 @@ try {
     const lp = await browser.newPage({ viewport: { width: 1280, height: 900 } });
     watch(lp, 'late answer');
     await lp.route('**/api/constellation/members/sarah/season*', async (rt) => { await new Promise((ok) => setTimeout(ok, 1200)); try { await rt.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({ season: [{ week: 1, sit: { id: '', chip: 'LATE-ANSWER' }, move: null, line: null, story: null }] }) }); } catch (e) {} });
-    await lp.goto(BASE + '/constellation/library?as=coach#/member/sarah'); await lp.waitForSelector('main h1');
+    await lp.goto(BASE + '/coach/library?as=coach#/member/sarah'); await lp.waitForSelector('main h1');
     await lp.evaluate(() => { location.hash = '#/member/david'; }); await lp.waitForTimeout(1800);
     const seasonT = await lp.evaluate(() => (document.getElementById('season') || {}).innerText || '');
     check(/David/.test(await lp.locator('main h1').innerText()) && !/LATE-ANSWER/.test(seasonT) && /\bweek\b/i.test(seasonT), 'a late answer for the page left behind is dropped, and the page read now paints its own');
@@ -913,7 +913,7 @@ try {
   for (const [as, w, h, scheme] of [['reader', 1280, 860, 'light'], ['coach', 1280, 860, 'dark'], ['reader', 390, 844, 'light'], ['coach', 390, 844, 'dark']]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme });
     const q = await ctx.newPage(); watch(q, `library ${as} ${w}`);
-    await q.goto(`${BASE}/constellation/library?as=${as}#/`); await q.waitForSelector('#map svg');
+    await q.goto(`${BASE}/coach/library?as=${as}#/`); await q.waitForSelector('#map svg');
     const all = routes.concat(as === 'coach' ? ['#/members', '#/member/sarah', '#/member/tom', '#/checks', '#/situation/C2', '#/ask', '#/ask?m=tom', '#/near?m=maya', '#/near?m=tom', '#/age?m=maya', '#/age?m=tom', '#/gaps', '#/ask?sit=D4&sex=f&m=tom'] : ['#/member/sarah', '#/nowhere', '#/ask', '#/ask?sit=A4&dir=quiet', '#/cmp?a=st-bjk-1973-riggs&b=s-A2-barack-obama']);
     let over = [], blank = [];
     for (const r of all) {
@@ -1018,7 +1018,7 @@ try {
     if (as === 'reader' && w < 500) {
       const mctx = await browser.newContext({ viewport: { width: w, height: h }, colorScheme: scheme });
       const mm = await mctx.newPage(); watch(mm, 'library member words');
-      await mm.goto(`${BASE}/constellation/library?as=member&m=sarah#/`); await mm.waitForSelector('main h1');
+      await mm.goto(`${BASE}/coach/library?as=member&m=sarah#/`); await mm.waitForSelector('main h1');
       const codes = [];
       for (const r of ['#/', '#/situations', '#/situation/E1', '#/story/st-bjk-1973-riggs', '#/icon/billie-jean-king', '#/near', '#/member/sarah', '#/ask?t=' + encodeURIComponent('I am announcing the reorg on Thursday and Dan wanted my job') + '&read=1&m=sarah']) {
         await mm.evaluate((r) => { location.hash = r; }, r); await mm.waitForTimeout(300);
@@ -1044,7 +1044,7 @@ try {
       await mctx.close();
       const tctx = await browser.newContext({ viewport: { width: w, height: h }, hasTouch: true, isMobile: true, colorScheme: scheme });
       const t = await tctx.newPage(); watch(t, 'library map touch');
-      await t.goto(`${BASE}/constellation/library?as=member&m=sarah#/`); await t.waitForSelector('#map svg .hit');
+      await t.goto(`${BASE}/coach/library?as=member&m=sarah#/`); await t.waitForSelector('#map svg .hit');
       const v = await t.evaluate(() => { const sc = document.querySelector('.map-scroll'), b = sc.getBoundingClientRect(); const ticks = [...sc.querySelectorAll('.ticklabel')].filter((x) => { const r = x.getBoundingClientRect(); return r.left >= b.left && r.right <= b.right; }).map((x) => x.textContent); return { sl: sc.scrollLeft, ticks, fields: document.querySelectorAll('.mapfields span').length }; });
       check(v.sl > 0 && v.ticks.length && v.ticks.every((y) => +y > 1900) && v.fields === 8, `on a phone the map opens on the last century, its field names held still (${v.ticks.join(', ')})`);
       await t.locator('#map .hit[data-id="barack-obama"]').tap({ force: true });

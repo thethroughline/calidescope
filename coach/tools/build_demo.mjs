@@ -1,6 +1,6 @@
-// Build constellation/data/demo.json: the prototype's demo world as data the back end serves.
+// Build coach/data/demo.json: the prototype's demo world as data the back end serves.
 //
-//   node constellation/tools/build_demo.mjs
+//   node coach/tools/build_demo.mjs
 //
 // Reads js/constellation-proto-data.js (the Claude Design export, never edited by hand) and
 // data/corpus.json (written by the corpus repo's scripts/export_app.py), and writes:
@@ -10,7 +10,7 @@
 //                                             person is on the roster, else a slug of the name)
 //   twins                                     sample story -> the corpus record of the same moment (reviewed)
 //   situations                                the member-facing label for all 22 situations
-// and constellation/data/derived.json: the likeness tables a page would otherwise build on its first story
+// and coach/data/derived.json: the likeness tables a page would otherwise build on its first story
 // (CLC.derive: each story's counted words, how often each life answers a week), stamped with the SHA-256 of
 // corpus.json and the basis they rest on, so a page uses them only while both still hold (CLC.useDerived).
 // Deterministic: same inputs, same bytes.

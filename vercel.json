@@ -210,7 +210,7 @@
       ]
     },
     {
-      "source": "/constellation(.*)",
+      "source": "/coach(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",

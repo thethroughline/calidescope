@@ -1,9 +1,9 @@
-/* Constellation — the back end of the prototype at /constellation and its Library.
+/* Constellation — the back end of the prototype at /coach and its Library at /coach/library.
 
    One function, many routes: vercel.json rewrites /api/constellation/<path> to this file with
-   ?path=<path>. Everything it reads is in the repo: the corpus bundle (constellation/data/corpus.json,
-   exported by the corpus repo), the demo world (constellation/data/demo.json: six fictional members,
-   three coaches) and the shared core (constellation/lib/core.js), the same code the browser runs.
+   ?path=<path>. Everything it reads is in the repo: the corpus bundle (coach/data/corpus.json,
+   exported by the corpus repo), the demo world (coach/data/demo.json: six fictional members,
+   three coaches) and the shared core (coach/lib/core.js), the same code the browser runs.
 
    Read routes (GET, cacheable)
      /                              what is here, with counts
@@ -29,11 +29,11 @@
 
    No route returns survey popularity numbers or law titles: the bundle never carries them. */
 
-const CLC = require('../constellation/lib/core.js');
-const CLQ = require('../constellation/lib/ask.js');
-const CLN = require('../constellation/lib/net.js');
-const corpus = require('../constellation/data/corpus.json');
-const demo = require('../constellation/data/demo.json');
+const CLC = require('../coach/lib/core.js');
+const CLQ = require('../coach/lib/ask.js');
+const CLN = require('../coach/lib/net.js');
+const corpus = require('../coach/data/corpus.json');
+const demo = require('../coach/data/demo.json');
 const store = require('./_constellation-store.js');
 
 let LIB = null, MATCH = null;

@@ -20,7 +20,7 @@
    fixed order), and catches window.CPD and window.CPE as they are assigned. */
 (function () {
   'use strict';
-  var BASE = '/constellation/';
+  var BASE = '/coach/';
   var _cpd = null, _cpe = null, ready = false, loaded = null, failed = false, t0 = Date.now();
   var B = window.CLB = { ready: false, source: null, lib: null, ledger: {}, ns: null, c: null, errors: [], inflight: {} };
 

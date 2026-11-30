@@ -3,7 +3,7 @@
 // story's own words are the story's), and fails on what is left that breaks a rule: a word the house avoids,
 // "X, not Y", an exclamation mark, an American spelling, a corpus key where a person should read words, or a
 // second name for one thing. Each failure names the screen, the rule and the words around it.
-//   node constellation/tests/voice.mjs
+//   node coach/tests/voice.mjs
 import { spawn, execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -96,7 +96,7 @@ try {
   // ---------- the app ----------
   for (const persona of ['Sarah', 'Maya', 'Michael']) {
     const page = await browser.newPage({ viewport: { width: 1920, height: 1100 } });
-    await page.goto(`${BASE}/constellation`); await page.waitForFunction(() => window.CLB && CLB.ready && CLB.lib);
+    await page.goto(`${BASE}/coach`); await page.waitForFunction(() => window.CLB && CLB.ready && CLB.lib);
     await page.locator('button', { hasText: persona + ',' }).first().click(); await page.waitForTimeout(300);
     for (const i of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]) { await page.click(`button[title^="${i} ·"]`); await page.waitForTimeout(350); await shot(page, `${persona} clock ${i}`); }
     await page.click('button[title^="1 ·"]'); await page.evaluate(() => CLB.c.setState({ m: 'M2' })); await page.waitForTimeout(300); await shot(page, `${persona} interests`);
@@ -124,7 +124,7 @@ try {
     '#/ask?sit=A2&m=sarah', '#/ask?sit=C2&m=michael', '#/ask?sit=B6&m=maya', '#/situation/D3', '#/situation/C1', '#/story/s-D3-david-ogilvy', '#/story/s-E1-john-foster-dulles'];
   for (const as of ['reader', 'member', 'coach']) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-    await page.goto(`${BASE}/constellation/library?as=${as}&m=sarah#/`); await page.waitForSelector('main h1');
+    await page.goto(`${BASE}/coach/library?as=${as}&m=sarah#/`); await page.waitForSelector('main h1');
     const all = routes.concat(as === 'coach' ? ['#/checks', '#/member/sarah', '#/gaps', '#/near?m=sarah', '#/age?m=sarah'] : as === 'member' ? ['#/near', '#/age', '#/member/sarah'] : []);
     for (const r of all) { await page.evaluate((r) => { location.hash = r; }, r); await page.waitForTimeout(250); screens.push({ label: `library ${as} ${r}`, text: await page.evaluate(() => document.body.innerText) }); }
     // a situation opened in the ladder, and E1's folded families

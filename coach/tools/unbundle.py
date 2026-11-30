@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Rebuild /constellation from a Claude Design bundled export of "Constellation Prototype".
+"""Rebuild /coach from a Claude Design bundled export of "Constellation Prototype".
 
-    python3 -I constellation/tools/unbundle.py <bundled-export.html> [<phosphor-package-dir>]
+    python3 -I coach/tools/unbundle.py <bundled-export.html> [<phosphor-package-dir>]
 
     The second argument is the unpacked npm package @phosphor-icons/web@2.1.1 (npm pack, then tar -xzf):
     the regular, bold and fill weights the design uses are copied to vendor/phosphor/ and the design's
@@ -11,16 +11,17 @@ The export is one HTML file: a gzip+base64 manifest of every asset, plus the pag
 refers to each asset by uuid. This writes the page and its assets as plain static files, so the
 site serves everything itself:
 
-    constellation/index.html                 the page (template, uuids swapped for paths)
-    constellation/js/*.js                    the design runtime, data, engine, icon loader
-    constellation/vendor/*.js                React 18.3.1 and ReactDOM, as bundled by the export
-    constellation/fonts/*.woff2              Newsreader and IBM Plex Sans, as bundled
+    coach/index.html                 the page (template, uuids swapped for paths)
+    coach/js/*.js                    the design runtime, data, engine, icon loader
+    coach/vendor/*.js                React 18.3.1 and ReactDOM, as bundled by the export
+    coach/fonts/*.woff2              Newsreader and IBM Plex Sans, as bundled
 
 window.__resources maps the runtime's CDN URLs for React to the vendored copies. Deterministic.
 """
 import sys, json, re, base64, gzip, pathlib, collections
 OUT = pathlib.Path(__file__).resolve().parent.parent
-BASE = "/constellation/"   # absolute: the site serves the folder at /constellation (trailingSlash false)
+BASE = "/coach/"   # absolute: the site serves the folder at /coach (trailingSlash false; /constellation is the Game's)
+                   # tools/patches.py names the same prefix in its scripts and demo-css patches: change both together
 src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
 
 def block(t):

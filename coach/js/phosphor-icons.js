@@ -5,6 +5,6 @@ for (const weight of ["regular", "bold", "fill"]) {
   link.rel = "stylesheet";
   link.type = "text/css";
   link.href =
-    "/constellation/vendor/phosphor/" + weight + "/style.css";
+    "/coach/vendor/phosphor/" + weight + "/style.css";
   head.appendChild(link);
 }

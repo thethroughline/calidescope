@@ -1,4 +1,4 @@
-// node --test constellation/tests
+// node --test coach/tests
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -865,7 +865,7 @@ test('round six: the shipped tables are the ones the corpus gives, and are read 
   const fresh = CLC.merge(corpus, demo);
   // parity: data/derived.json is what tools/build_demo.mjs would write now (if not, run it)
   assert.equal(D.hash, hash, 'derived.json was built from this corpus.json');
-  assert.deepEqual(CLC.derive(fresh, hash), D, 'derived.json is stale: run node constellation/tools/build_demo.mjs');
+  assert.deepEqual(CLC.derive(fresh, hash), D, 'derived.json is stale: run node coach/tools/build_demo.mjs');
   // an index reading the tables gives what an index building them gives, to the last bit
   const shipped = CLC.merge(corpus, demo);
   assert.ok(CLC.useDerived(shipped, D, hash));
@@ -1052,4 +1052,28 @@ test('round six: the Ask, a second pass', () => {
   // a member's own manager is above them
   assert.equal(read('In the staff meeting, what should Tom tell his manager?').to, 'up');
   assert.equal(read('Sarah has to win over her manager').to, 'up');
+});
+
+test('the prototype lives at /coach: nothing in the site answers at /constellation, which is the Game’s', () => {
+  const read = (f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8');
+  // Vercel serves a file before it reads a rewrite, so a file at /constellation would cover the Game
+  for (const p of ['constellation', 'constellation.html']) assert.ok(!fs.existsSync(new URL('../../' + p, import.meta.url)), p + ' at the root would cover the Game');
+  // the page, the Library and the icon loader name their files under /coach/: unbundle.py's BASE, which patches.py anchors on
+  assert.match(read('../tools/unbundle.py'), /^BASE = "\/coach\/"/m);
+  assert.match(read('../js/constellation-bridge.js'), /var BASE = '\/coach\/';/);
+  assert.match(read('../js/phosphor-icons.js'), /"\/coach\/vendor\/phosphor\/"/);
+  for (const f of ['../index.html', '../library/index.html', '../library/fonts.css']) {
+    const paths = [...read(f).matchAll(/["'(`](\/\w[^"'`\s<>)]*)/g)].map((m) => m[1]);
+    assert.ok(paths.length > 5, f + ' names its files');
+    paths.forEach((p) => assert.ok(p.startsWith('/coach/'), f + ' names ' + p));
+  }
+  // in code, /constellation is only ever the back end's /api/constellation
+  const stray = /(?<![\w/.-])(?<!api\\)\/constellation(?=[/'"`?#)\\])/;
+  for (const f of ['../index.html', '../js/constellation-bridge.js', '../js/constellation-proto-engine.js', '../library/library.js', '../lib/core.js', '../lib/ask.js',
+    '../lib/net.js', '../tools/unbundle.py', '../tools/patches.py', '../tools/dev-server.mjs', '../tools/build_demo.mjs', '../../api/constellation.js'])
+    read(f).split('\n').forEach((l, i) => assert.ok(!stray.test(l), f + ':' + (i + 1) + ' ' + l.trim().slice(0, 120)));
+  // the noindex header follows the prototype, and the back end keeps its rewrite
+  const V = JSON.parse(read('../../vercel.json'));
+  assert.ok(V.headers.some((h) => h.source === '/coach(.*)' && h.headers.some((x) => x.key === 'X-Robots-Tag' && /noindex/.test(x.value))), 'noindex on /coach');
+  assert.ok(V.rewrites.some((r) => r.source === '/api/constellation/:path*'), 'the back end stays at /api/constellation');
 });

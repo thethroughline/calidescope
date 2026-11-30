@@ -5,7 +5,7 @@
 // bridge records. A load cut short (ERR_ABORTED) once the page or frame that asked for it has moved on is not a
 // fault: it is printed as information. A write cut short (a POST, PUT or DELETE) is always a fault. A failure prints the mode, the click, what was pressed and the address, so
 // the same seed walks the same way to it again.
-//   node constellation/tests/walk.mjs [seed] [clicks]
+//   node coach/tests/walk.mjs [seed] [clicks]
 import { spawn, execSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -19,11 +19,11 @@ catch (e) { ({ chromium } = createRequire(execSync('npm root -g').toString().tri
 
 const SEED = +(process.argv[2] || 7), CLICKS = +(process.argv[3] || 150);
 const MODES = [
-  { name: 'member app', url: '/constellation', w: 390, h: 844, touch: true, app: true, setup: () => CLB.c.setState({ role: 'member', m: 'app', tab: 'week' }) },
-  { name: 'coach console', url: '/constellation', w: 1440, h: 900, app: true, setup: () => { document.querySelector('button[title^="10 ·"]').click(); CLB.c.setState({ role: 'coach', c: 'C3' }); } },
-  { name: 'library reader', url: '/constellation/library?as=reader#/', w: 1280, h: 900 },
-  { name: 'library member', url: '/constellation/library?as=member&m=sarah#/', w: 390, h: 844, touch: true },
-  { name: 'library coach', url: '/constellation/library?as=coach&m=sarah#/', w: 1280, h: 900 },
+  { name: 'member app', url: '/coach', w: 390, h: 844, touch: true, app: true, setup: () => CLB.c.setState({ role: 'member', m: 'app', tab: 'week' }) },
+  { name: 'coach console', url: '/coach', w: 1440, h: 900, app: true, setup: () => { document.querySelector('button[title^="10 ·"]').click(); CLB.c.setState({ role: 'coach', c: 'C3' }); } },
+  { name: 'library reader', url: '/coach/library?as=reader#/', w: 1280, h: 900 },
+  { name: 'library member', url: '/coach/library?as=member&m=sarah#/', w: 390, h: 844, touch: true },
+  { name: 'library coach', url: '/coach/library?as=coach&m=sarah#/', w: 1280, h: 900 },
 ];
 
 // mulberry32: the same seed, the same walk
@@ -87,7 +87,7 @@ try {
     };
     await start();
     for (step = 1; step <= CLICKS; step++) {
-      if (!page.url().startsWith(BASE + '/constellation')) { info.push(`${where()}: left for ${page.url()}, walked back to the start`); await start(); }
+      if (!page.url().startsWith(BASE + '/coach')) { info.push(`${where()}: left for ${page.url()}, walked back to the start`); await start(); }
       // what can be pressed in the page and in each frame of the same site
       const frames = page.frames().filter((f) => f.url().startsWith(BASE));
       const lists = [];

@@ -1,6 +1,6 @@
 """Template patches that connect the exported prototype to the corpus and the Library.
 
-    python3 -I constellation/tools/patches.py            apply to constellation/index.html in place
+    python3 -I coach/tools/patches.py            apply to coach/index.html in place
 
 unbundle.py applies these after every fresh export, so a new export from Claude Design keeps its
 connection. Each patch names one exact anchor in the export; if the anchor is gone or appears
@@ -153,11 +153,12 @@ DEMO_CSS = ('\n<style data-bridge="demo-css">'
             '[data-m=rvopen]{grid-template-columns:0 minmax(0,1fr) 220px!important;gap:20px!important}}</style>')
 
 PATCHES = [
-    ("scripts", '<script src="/constellation/js/support.js"></script>', "after",
-     '\n<script data-bridge="scripts" src="/constellation/lib/core.js"></script>'
-     '\n<script data-bridge="scripts-net" src="/constellation/lib/net.js"></script>'
-     '\n<script data-bridge="scripts-ask" src="/constellation/lib/ask.js"></script>'
-     '\n<script data-bridge="scripts-bridge" src="/constellation/js/constellation-bridge.js"></script>'),
+    # "scripts" and "demo-css" name paths under unbundle.py's BASE (/coach/), as unbundle writes the page: change both together
+    ("scripts", '<script src="/coach/js/support.js"></script>', "after",
+     '\n<script data-bridge="scripts" src="/coach/lib/core.js"></script>'
+     '\n<script data-bridge="scripts-net" src="/coach/lib/net.js"></script>'
+     '\n<script data-bridge="scripts-ask" src="/coach/lib/ask.js"></script>'
+     '\n<script data-bridge="scripts-bridge" src="/coach/js/constellation-bridge.js"></script>'),
     ("heroes-library", '<sc-if value="{{ hz.addClosed }}" hint-placeholder-val="{{ true }}">', "before",
      '<button data-bridge="heroes-library" sc-camel-on-click="{{ hz.explore }}" style="display:flex;gap:14px;width:100%;text-align:left;padding:16px;margin:0 0 16px;border:1px solid var(--hair);border-radius:16px;background:var(--well);color:var(--ink);cursor:pointer;align-items:center" style-hover="border-color:var(--ink)">'
      '<div style="width:44px;height:44px;border-radius:50%;background:var(--paper);border:1px solid var(--hair);display:flex;align-items:center;justify-content:center;flex:none"><i class="ph ph-books" style="font-size:20px;color:var(--pru)"></i></div>'
@@ -218,7 +219,7 @@ PATCHES = [
     ("demo-menu", '<button sc-camel-on-click="{{ toggleTheme }}"', "before",
      '<sc-if value="{{ bar.phone }}"><button data-bridge="demo-menu" sc-camel-on-click="{{ bar.toggle }}" aria-expanded="{{ bar.sheet }}" aria-label="Demo controls" style="height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--hair);background:{{ bar.menuBg }};color:{{ bar.menuFg }};font:500 13px var(--sans);display:flex;align-items:center;gap:6px;flex:none;cursor:pointer"><i class="ph ph-sliders-horizontal" style="font-size:16px"></i>Demo</button></sc-if>'),
     ("demo-sheet", '<div style="position:relative;height:calc(100vh - 52px);display:flex;align-items:center;justify-content:center;overflow:hidden">', "before", SHEET + '\n  '),
-    ("demo-css", '<script src="/constellation/js/support.js"></script>', "after", DEMO_CSS),
+    ("demo-css", '<script src="/coach/js/support.js"></script>', "after", DEMO_CSS),
     ("demo-clock-word", '<sc-if value="{{ wide }}"><span style="font:500 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);white-space:nowrap">Demo clock</span></sc-if>', "replace",
      '<sc-if value="{{ bar.clockWord }}"><span data-bridge="demo-clock-word" style="font:500 12px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--faint);white-space:nowrap">Demo clock</span></sc-if>'),
     ("demo-clock-line", '<sc-if value="{{ wide }}"><span title="{{ clockLabel }}"', "replace",
