@@ -140,9 +140,9 @@ Change the source or `next/app.js`, run `python3 next/build.py`. **Never hand-ed
 `noindex` on the page and `X-Robots-Tag` on the route. When it graduates, it replaces `index.html`
 and the redirects follow; until then the two sites share the endpoint and the fonts, nothing else.
 
-## Constellation · /constellation
+## Constellation
 
-`/constellation` and everything under it is Constellation · The Game, a separate Vercel project
-(`thethroughline/calidescope-constellation`), reached through the two rewrites in `vercel.json`.
-Vercel serves a file before it applies a rewrite, so nothing in this repo may sit at that path.
-The earlier coaching demo and its corpus Library are kept on the `constellation` branch and are not deployed.
+Constellation · The Game lives on its own domain, app.constellation-collective.co (the Vercel project
+`thethroughline/calidescope-constellation`). Nothing of it is served from this site any more. The old address,
+`/constellation` and everything under it, answers a permanent redirect to the new domain (two lines in `vercel.json`),
+so links sent before the move still open; nothing in this repo may sit at that path.
