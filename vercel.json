@@ -191,16 +191,16 @@
       "source": "/dev/(.*)",
       "destination": "/",
       "permanent": true
-    }
-  ],
-  "rewrites": [
+    },
     {
       "source": "/constellation",
-      "destination": "https://calidescope-constellation.vercel.app/constellation"
+      "destination": "https://app.constellation-collective.co/",
+      "permanent": true
     },
     {
       "source": "/constellation/:path*",
-      "destination": "https://calidescope-constellation.vercel.app/constellation/:path*"
+      "destination": "https://app.constellation-collective.co/:path*",
+      "permanent": true
     }
   ],
   "headers": [
